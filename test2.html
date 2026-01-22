@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiovascular Learning App</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#333;
+  --card:#ffffff;
+  --primary:#f06262;
+  --secondary:#ffecec;
+}
+
+.dark{
+  --bg:#121212;
+  --text:#f1f1f1;
+  --card:#1e1e1e;
+  --secondary:#2a2a2a;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#121212;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+
+.phone{
+  width:375px;
+  height:720px;
+  background:var(--bg);
+  color:var(--text);
+  border-radius:30px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);
+  overflow:hidden;
+  position:relative;
+}
+
+.page{
+  display:none;
+  padding:22px;
+  height:100%;
+  overflow-y:auto;
+}
+
+.page.active{display:block;}
+
+h1,h2{text-align:center;color:var(--primary);}
+p{font-size:14px;line-height:1.6;}
+
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:18px;
+  margin:12px 0;
+  box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+button{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px 22px;
+  border-radius:25px;
+  font-size:14px;
+  cursor:pointer;
+  margin:10px auto;
+  display:block;
+}
+
+.secondary{
+  background:var(--secondary);
+  color:var(--primary);
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  margin:10px 0;
+}
+
+.topic{
+  cursor:pointer;
+  transition:0.3s;
+}
+.topic:hover{transform:scale(1.03);}
+
+.profile{
+  position:absolute;
+  top:12px;
+  right:14px;
+}
+
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.menu{
+  display:none;
+  position:absolute;
+  top:45px;
+  right:0;
+  background:var(--card);
+  border-radius:15px;
+  width:160px;
+  padding:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.menu p{
+  margin:8px 0;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.logout{color:#e53935;font-weight:600;}
+
+.toggle{
+  position:absolute;
+  top:12px;
+  left:12px;
+  font-size:12px;
+}
+
+iframe{
+  width:100%;
+  height:200px;
+  border:none;
+  border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone" id="app">
+
+<!-- SPLASH -->
+<div class="page active" id="splash">
+<h1>CARDIOVASCULAR</h1>
+<p style="text-align:center;">Fun & Friendly Heart Learning ❤️</p>
+<button onclick="go('signin')">Start</button>
+</div>
+
+<!-- SIGN IN -->
+<div class="page" id="signin">
+<h2>Sign In</h2>
+<input value="Dr farid" readonly>
+<input type="password" value="Dr yang baik" readonly>
+<button onclick="go('home')">Sign In</button>
+</div>
+
+<!-- HOME -->
+<div class="page" id="home">
+<div class="toggle">
+<button class="secondary" onclick="toggleDark()">🌙</button>
+</div>
+
+<div class="profile">
+<div class="avatar" onclick="toggleMenu()">DF</div>
+<div class="menu" id="menu">
+<p><b>Dr Farid</b></p>
+<p onclick="toggleDark()">Toggle Dark Mode</p>
+<p class="logout" onclick="logout()">Logout</p>
+</div>
+</div>
+
+<h2>Homepage</h2>
+
+<div class="card topic" onclick="go('intro')">🫀 Introduction</div>
+<div class="card topic" onclick="go('importance')">❤️ Importance</div>
+<div class="card topic" onclick="go('oxygen')">🩸 Blood Types</div>
+<div class="card topic" onclick="go('quiz')">🧠 Quiz</div>
+<div class="card topic" onclick="go('video')">🎬 Animation</div>
+</div>
+
+<!-- INTRO -->
+<div class="page" id="intro">
+<button class="secondary" onclick="go('home')">🏠 Home</button>
+<h2>What is Cardiovascular System?</h2>
+<div class="card">
+The cardiovascular system consists of the heart and blood vessels that circulate blood to deliver oxygen and nutrients.
+</div>
+</div>
+
+<!-- IMPORTANCE -->
+<div class="page" id="importance">
+<button class="secondary" onclick="go('home')">🏠 Home</button>
+<h2>Why It’s Important</h2>
+<div class="card">Keeps body alive</div>
+<div class="card">Prevents heart disease</div>
+<div class="card">Supports medical knowledge</div>
+</div>
+
+<!-- OXYGEN -->
+<div class="page" id="oxygen">
+<button class="secondary" onclick="go('home')">🏠 Home</button>
+<h2>Blood Types</h2>
+<div class="card">🩸 Oxygenated: High oxygen, bright red</div>
+<div class="card">🩸 Deoxygenated: Low oxygen, darker red</div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="quiz">
+<button class="secondary" onclick="go('home')">🏠 Home</button>
+<h2>Quick Quiz</h2>
+
+<div class="card">
+<p>1. What organ pumps blood?</p>
+<input type="radio" name="q1"> Lung<br>
+<input type="radio" name="q1" id="q1"> Heart
+</div>
+
+<div class="card">
+<p>2. Oxygenated blood is?</p>
+<input type="radio" name="q2" id="q2"> High oxygen<br>
+<input type="radio" name="q2"> Low oxygen
+</div>
+
+<div class="card">
+<p>3. Deoxygenated blood flows to?</p>
+<input type="radio" name="q3"> Body<br>
+<input type="radio" name="q3" id="q3"> Lungs
+</div>
+
+<button onclick="checkQuiz()">Submit Quiz</button>
+<p id="score" style="text-align:center;font-weight:bold;"></p>
+</div>
+
+<!-- VIDEO -->
+<div class="page" id="video">
+<button class="secondary" onclick="go('home')">🏠 Home</button>
+<h2>Blood Circulation</h2>
+<iframe src="https://www.youtube.com/embed/aDXABSb0_p8"></iframe>
+</div>
+
+</div>
+
+<script>
+function go(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+closeMenu();
+}
+
+function toggleMenu(){
+document.getElementById('menu').style.display =
+document.getElementById('menu').style.display==='block'?'none':'block';
+}
+
+function closeMenu(){
+document.getElementById('menu').style.display='none';
+}
+
+function logout(){
+go('signin');
+}
+
+function toggleDark(){
+document.getElementById('app').classList.toggle('dark');
+}
+
+function checkQuiz(){
+let score=0;
+if(document.getElementById('q1').checked) score++;
+if(document.getElementById('q2').checked) score++;
+if(document.getElementById('q3').checked) score++;
+
+document.getElementById('score').innerText =
+"You scored "+score+"/3";
+}
+</script>
+
+</body>
+</html>
